@@ -1,12 +1,6 @@
 <!-- Created by 11Hopem -->
 # 🎬 11AICreate — AI Cinema & Visual Generation Studio
 
-[![Live Demo](https://img.shields.io/badge/live%20demo-create.11hopem.com-black?logo=vercel)](https://create.11hopem.com)
-[![Tech Stack](https://img.shields.io/badge/stack-JavaScript%20%7C%20Tailwind%20%7C%20Supabase-blue.svg)](#tech-stack)
-[![Creative Engine](https://img.shields.io/badge/engine-Video%20%7C%20Image%20%7C%20Audio%20%7C%20Prompts-magenta.svg)](#key-features)
-[![License](https://img.shields.io/badge/license-Proprietary-blue.svg)](https://11hopem.com)
-[![Created by 11Hopem](https://img.shields.io/badge/created%20by-11Hopem-orange.svg)](https://11hopem.com)
-
 A modern, high-velocity generative AI creation workspace designed for digital creators, VFX designers, film directors, and visual storytellers. Synthesizes AI cinema prompts, camera choreography parameters, diffusion image recipes, and multi-track audio compositions within an obsidian dark aesthetic.
 
 ---
