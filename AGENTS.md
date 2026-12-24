@@ -1,12 +1,12 @@
-# 11AICreate — Project Architecture & Standards
+# 11Takes — Project Architecture & Standards
 
 This document establishes the architecture, technology stack, execution commands, and development standards for the `11aicreate` multi-platform project.
 
 ---
 
 ## 1. Project Overview & Scope
-- **Project Name**: 11AICreate Platform (`11aicreate`)
-- **Brand Identity**: 11AICreate — Next-Gen AI Cinema & Visual Studio
+- **Project Name**: 11Takes Platform (`11aicreate`)
+- **Brand Identity**: 11Takes — Next-Gen AI Cinema & Visual Studio
 - **Author & Copyright**: Created by 11Hopem (`https://11hopem.com`). All rights reserved.
 - **Repository**: Private GitHub repository (`https://github.com/umutocguder/11aicreate`)
 - **Platforms**:

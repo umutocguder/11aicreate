@@ -1,4 +1,4 @@
-# Project Worklog — 11AICreate
+# Project Worklog — 11Takes
 
 All architectural updates, technical iterations, and AI handoff states are logged here according to Rule 5.
 
@@ -161,7 +161,7 @@ All architectural updates, technical iterations, and AI handoff states are logge
 ## 2026-11-02 01:05 — UI/UX Pro Max & Impeccable Design System Overhaul
 
 ### Task & Objective
-- Execute user directive to apply "UI/UX Pro Max" (modern color, typography, component system) and "Impeccable" (anti-slop, authentic handcrafted feel, domain-specific art direction) design paradigms to the 11AICreate platform.
+- Execute user directive to apply "UI/UX Pro Max" (modern color, typography, component system) and "Impeccable" (anti-slop, authentic handcrafted feel, domain-specific art direction) design paradigms to the 11Takes platform.
 - Eliminate generic "AI startup" visual clichés: removed generic cyan/purple ambient blobs, generic 60px grid overlay, and generic centered hero layout.
 - Transform the experience into a Criterion / A24 inspired 35mm Hollywood Director Studio with authentic analog and technical cinema cues.
 
@@ -174,7 +174,7 @@ All architectural updates, technical iterations, and AI handoff states are logge
    - Directional cinematic lighting (`.cinema-ambient`).
    - 35mm film reel sprocket perforation strips (`.film-sprockets`) framing the marquee.
 3. **Asymmetric Director Deck & Live Viewfinder HUD (`public/index.html`)**:
-   - Top scene slate tag: `PROD: 11AICREATE // SCENE: 01 // 8K RAW`.
+   - Top scene slate tag: `PROD: 11Takes // SCENE: 01 // 8K RAW`.
    - Asymmetric hero grid with live viewfinder HUD on the right: camera framing brackets `[ ]`, REC indicator, live timecode (`00:04:12:18`), 24.000 FPS, and lens metadata strip (`35mm T1.5 Anamorphic • ISO 800 • 1/48s LUT: Neo-Tokyo Gold`).
    - "Load Prompt ⚡" button synchronizing hero preview directly with studio console.
 4. **Tactile Director Console Controls (`public/app.js`)**:

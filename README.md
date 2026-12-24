@@ -1,5 +1,5 @@
 <!-- Created by 11Hopem -->
-# 🎬 11AICreate — AI Cinema & Visual Generation Studio
+# 🎬 11Takes — AI Cinema & Visual Generation Studio
 
 A modern, high-velocity generative AI creation workspace designed for digital creators, VFX designers, film directors, and visual storytellers. Synthesizes AI cinema prompts, camera choreography parameters, diffusion image recipes, and multi-track audio compositions within an obsidian dark aesthetic.
 
