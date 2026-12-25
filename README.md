@@ -51,6 +51,7 @@ Visit [http://localhost:3000](http://localhost:3000) to open the creation studio
 
 ## 🛡️ License & Attribution
 
-Created by [11Hopem](https://11hopem.com).  
+<a href="https://11hopem.com"><picture><source media="(prefers-color-scheme: dark)" srcset="public/assets/11hopem-on-dark.svg"><img src="public/assets/11hopem-on-light.svg" alt="Created by 11Hopem" width="194"></picture></a>
+
 Copyright © 2026 11Hopem. All rights reserved.  
 Official website: [https://11hopem.com](https://11hopem.com)
