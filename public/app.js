@@ -46,7 +46,7 @@ function initShowcaseMarquee() {
         <div class="video-card-overlay">
           <span class="video-card-tag">${item.tag || item.categoryLabel}</span>
           <div class="video-card-title">${item.title}</div>
-          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">👁️ ${item.views} &nbsp; ❤️ ${item.likes}</div>
+          <div style="font-size:11px; color:#d4d1e4; margin-top:2px;">👁️ ${item.views} &nbsp; ❤️ ${item.likes}</div>
         </div>
       </div>
     `).join('');
@@ -159,7 +159,7 @@ function initStudioActions() {
               <video src="${res.data.outputUrl}" autoplay loop controls playsinline></video>
             </div>
             <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:13px; color:var(--accent-cyan); font-weight:600;">✨ 11AICreate Video Generation Completed</span>
+              <span style="font-size:13px; color:var(--accent-cyan); font-weight:600;">✨ 11Takes Video Generation Completed</span>
               <a href="${res.data.outputUrl}" download="11aicreate_video.mp4" class="btn-secondary" style="font-size:12px; padding:6px 12px; text-decoration:none;">Download 4K Video</a>
             </div>
           `;
@@ -175,9 +175,9 @@ function initStudioActions() {
           `;
         } else {
           resultContent.innerHTML = `
-            <div style="background:rgba(5,5,8,0.9); padding:20px; border-radius:16px; border:1px solid var(--border-color); text-align:left;">
+            <div style="background:rgba(43, 34, 69,0.9); padding:20px; border-radius:16px; border:1px solid var(--border-color); text-align:left;">
               <div style="color:var(--accent-cyan); font-weight:700; margin-bottom:8px;">🤖 AI Director Copilot:</div>
-              <p style="color:#e2e8f0; font-size:15px; line-height:1.6;">${promptCopilotChat(prompt)}</p>
+              <p style="color:#e8e6f1; font-size:15px; line-height:1.6;">${promptCopilotChat(prompt)}</p>
             </div>
           `;
         }
@@ -238,7 +238,7 @@ function initPaywallUI() {
       const planId = e.currentTarget.dataset.plan;
       studioStore.purchasePlan(planId);
       logTelemetry('subscription_purchased', { planId });
-      alert(`🎉 Congratulations! Your plan was activated. Added credits to your 11AICreate studio wallet.`);
+      alert(`🎉 Congratulations! Your plan was activated. Added credits to your 11Takes studio wallet.`);
       modal.classList.remove('open');
       updateCreditDisplay();
     });

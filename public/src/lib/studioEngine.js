@@ -366,5 +366,5 @@ export function promptCopilotChat(userQuery) {
   if (queryLower.includes('photo') || queryLower.includes('midjourney') || queryLower.includes('portrait')) {
     return '📸 **Lighting Tip:** For award-winning portraits, specify "Rembrandt lighting, 8k octane render, Hasselblad 100mm f/2.8, skin pore detail, subtle rim lighting".';
   }
-  return `✨ **11AICreate Prompt Enhancer:** Refined prompt: "${userQuery}, ultra-high fidelity, photorealistic textures, dynamic atmospheric haze, award-winning lighting, 8k master edition".`;
+  return `✨ **11Takes Prompt Enhancer:** Refined prompt: "${userQuery}, ultra-high fidelity, photorealistic textures, dynamic atmospheric haze, award-winning lighting, 8k master edition".`;
 }

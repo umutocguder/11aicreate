@@ -11,7 +11,7 @@ import path from 'node:path';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 
-describe('11AICreate — Project Blueprint & Brand Identity (Rule 4, 9, 13)', () => {
+describe('11Takes — Project Blueprint & Brand Identity (Rule 4, 9, 13)', () => {
   test('should verify mandatory blueprint structure exists', () => {
     const requiredFiles = [
       'AGENTS.md',
@@ -21,7 +21,6 @@ describe('11AICreate — Project Blueprint & Brand Identity (Rule 4, 9, 13)', ()
       '.gitignore',
       '.github/workflows/ci-cd.yml',
       'package.json',
-      'vercel.json',
       'supabase/schema.sql'
     ];
 

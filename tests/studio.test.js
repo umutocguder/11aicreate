@@ -13,7 +13,7 @@ import { generateContent, promptCopilotChat, POPULAR_AI_SHOWCASE } from '../web/
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 
-describe('11AICreate — Studio & 1-Trial Paywall Verification', () => {
+describe('11Takes — Studio & 1-Trial Paywall Verification', () => {
   beforeEach(() => {
     // Reset wallet state
     studioStore.wallet = {

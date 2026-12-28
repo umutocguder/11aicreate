@@ -3,7 +3,7 @@
 -- Licensed under 11Hopem Proprietary License.
 
 -- ==============================================================================
--- 11AICreate — Unified Cross-Platform Supabase Database Schema
+-- 11Takes — Unified Cross-Platform Supabase Database Schema
 -- Serves Web, iOS (SwiftUI), and Android (Jetpack Compose) Clients
 -- ==============================================================================
 

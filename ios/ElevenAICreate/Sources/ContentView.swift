@@ -27,7 +27,7 @@ public struct ContentView: View {
                             HStack {
                                 Image(systemName: "sparkles")
                                     .foregroundColor(.cyan)
-                                Text("11AICreate Studio")
+                                Text("11Takes Studio")
                                     .font(.title2.bold())
                                 Spacer()
                                 if vm.freeTrialAvailable && !vm.freeTrialUsed {
@@ -248,7 +248,7 @@ public struct PaywallView: View {
                     .font(.system(size: 54))
                     .foregroundStyle(LinearGradient(colors: [.yellow, .orange], startPoint: .top, endPoint: .bottom))
                 
-                Text("Unlock 11AICreate Pro")
+                Text("Unlock 11Takes Pro")
                     .font(.title.bold())
                 
                 Text("Your 1 free trial generation is used. Upgrade to unlock full access to cinema video engines, 8K photo renders, and dedicated GPU rendering.")

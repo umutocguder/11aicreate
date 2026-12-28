@@ -119,7 +119,7 @@ const VIDEO_DEFINITIONS = [
 ];
 
 async function generateAllVideos() {
-  console.log('🎬 [11AICreate Video Generator]: Generating 16 popular moving AI videos with ffmpeg...');
+  console.log('🎬 [11Takes Video Generator]: Generating 16 popular moving AI videos with ffmpeg...');
   
   for (const def of VIDEO_DEFINITIONS) {
     const videoPath = path.join(VIDEOS_DIR, def.filename);
@@ -152,7 +152,7 @@ async function generateAllVideos() {
     }
   }
 
-  console.log('🚀 [11AICreate Video Generator]: All 8 moving AI videos generated successfully in public/videos/');
+  console.log('🚀 [11Takes Video Generator]: All 8 moving AI videos generated successfully in public/videos/');
 }
 
 generateAllVideos();

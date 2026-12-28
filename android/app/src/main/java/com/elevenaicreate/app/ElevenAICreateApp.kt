@@ -76,7 +76,7 @@ fun ElevenAICreateMainScreen(viewModel: StudioViewModel = remember { StudioViewM
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "11AICreate",
+                            "11Takes",
                             fontWeight = FontWeight.Black,
                             color = CyberCyan
                         )
@@ -332,7 +332,7 @@ fun ElevenAICreateMainScreen(viewModel: StudioViewModel = remember { StudioViewM
     if (viewModel.showPaywall) {
         AlertDialog(
             onDismissRequest = { viewModel.showPaywall = false },
-            title = { Text("Unlock 11AICreate Pro", fontWeight = FontWeight.Bold) },
+            title = { Text("Unlock 11Takes Pro", fontWeight = FontWeight.Bold) },
             text = { Text("You have used your 1 free generation. Choose a plan to continue creating cinema videos and 8K photos.") },
             confirmButton = {
                 Button(onClick = { viewModel.purchasePlan(450) }) {
