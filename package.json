@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "11Takes — Cross-Platform AI Cinema & Visual Generation Studio (Web, iOS, Android) by 11Hopem",
-  "author": "11Hopem <info@example.com>",
+  "author": "11Hopem",
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {

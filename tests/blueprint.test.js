@@ -52,7 +52,7 @@ describe('11Takes — Project Blueprint & Brand Identity (Rule 4, 9, 13)', () =>
     const pkgPath = path.join(ROOT_DIR, 'package.json');
     const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'));
 
-    assert.equal(pkg.author, '11Hopem <info@example.com>', 'Package author must be 11Hopem');
+    assert.equal(pkg.author, '11Hopem', 'Package author must be 11Hopem');
     assert.ok(pkg.scripts?.test, 'Package must define test script');
     assert.ok(pkg.scripts?.lint, 'Package must define lint script');
     assert.ok(pkg.scripts?.backup, 'Package must define backup script');
