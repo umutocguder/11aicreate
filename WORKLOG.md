@@ -10,6 +10,7 @@ All architectural updates, technical iterations, and AI handoff states are logge
 - Kaldırılanlar: hazır klipler, marka taşıyan dört görsel, uydurma izlenme sayıları, başka markalardan türetilmiş model adları, ödemesiz kredi veren abonelik düğmesi, e-posta toplayan giriş, Firestore izleme kodu.
 - Umut'un 19.10.2026 kararı ("bütün örnekler hareketli olur") sürer: 12 örneğin hepsi kendi kamera hareketini oynatır, artık mp4 yerine CSS ile.
 - Yayın denetimi: telif (Archivo OFL; 12 görsel Unsplash lisanslı, kaynakları README'de; logo ve kişi içerenler çıkarıldı), üç yasal metin, çerez ve izleme yok, satış yok, girişler kaçışlı yazılır, CSP ve HSTS var, testler ve lint temiz, masaüstü ve telefonda denendi.
+- Silinen eski dosyalar Cloudflare Pages'in bir hafta sakladığı kopyadan açılmaya devam ediyordu; `_redirects` artık hepsini ana sayfaya gönderir, testi var.
 
 ### [2026-12-28] 11Takes: 11Hopem kurumsal kimliği
 - Umut'un isteği: her ürün 11 ile başlar, logosu ve sitesi 11Hopem çizgisindedir. Görünen ad 11Takes oldu; logo, favicon ve paylaşım görseli onaylı ikon ailesinden gelir.

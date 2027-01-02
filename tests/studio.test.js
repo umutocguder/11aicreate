@@ -68,6 +68,11 @@ test('the site talks to no other server and ships the engine it was tested with'
   assert.match(read('public/_headers'), /connect-src 'self'/);
 });
 
+test('removed files redirect home even while an old copy is cached', () => {
+  const rules = read('public/_redirects').split('\n');
+  for (const path of ['/videos/*', '/src/telemetry/*', '/src/lib/supabaseClient.js']) assert.ok(rules.includes(`${path} / 301`), path);
+});
+
 test('the iPhone and Android sources are in place', () => {
   for (const file of ['ios/ElevenAICreate/Sources/ElevenAICreateApp.swift', 'ios/ElevenAICreate/Sources/ContentView.swift', 'android/app/src/main/java/com/elevenaicreate/app/ElevenAICreateApp.kt', 'android/app/src/main/java/com/elevenaicreate/app/Theme.kt']) {
     assert.ok(fs.existsSync(path.join(ROOT, file)), file);

@@ -1,0 +1,4 @@
+# Removed files that the edge cache may still hold
+/videos/* / 301
+/src/telemetry/* / 301
+/src/lib/supabaseClient.js / 301
