@@ -1,33 +1,177 @@
 {
   "app": "11aicreate",
   "version": "1.0.0",
-  "timestamp": "2026-11-01T22:09:50.378Z",
+  "timestamp": "2027-01-02T02:44:53.883Z",
   "creator": "11Hopem",
   "platforms": [
     "web",
     "ios",
     "android"
   ],
-  "pricingTiers": [
+  "plannedPrices": [
     {
       "id": "plan_starter",
+      "name": "Starter",
       "price": 19,
-      "credits": 120
+      "videos": 120
     },
     {
       "id": "plan_pro",
+      "name": "Pro",
       "price": 49,
-      "credits": 450
+      "videos": 450
     },
     {
-      "id": "plan_enterprise",
+      "id": "plan_agency",
+      "name": "Agency",
       "price": 149,
-      "credits": 1800
+      "videos": 1800
     }
   ],
-  "rules": {
-    "freeTrialLimit": 1,
-    "paywallEnforced": true,
-    "backend": "Supabase PostgreSQL RLS"
-  }
+  "sampleShots": [
+    {
+      "id": "tiger",
+      "title": "The stare",
+      "scene": "A tiger stands between two trees, looks straight into the lens and turns one ear.",
+      "type": "video",
+      "move": "push",
+      "lens": "85",
+      "light": "open",
+      "look": "photo",
+      "format": "16:9",
+      "seconds": "8"
+    },
+    {
+      "id": "valley",
+      "title": "First light",
+      "scene": "Fog lifts off a river between two granite cliffs, a line of pines in front.",
+      "type": "video",
+      "move": "pan",
+      "lens": "35",
+      "light": "golden",
+      "look": "photo",
+      "format": "16:9",
+      "seconds": "10"
+    },
+    {
+      "id": "castle",
+      "title": "Castle in fog",
+      "scene": "An old castle rises out of morning fog, one flag moving on the highest tower.",
+      "type": "video",
+      "move": "crane",
+      "lens": "35",
+      "light": "overcast",
+      "look": "photo",
+      "format": "16:9",
+      "seconds": "8"
+    },
+    {
+      "id": "forest",
+      "title": "Into the forest",
+      "scene": "Light falls through wet pines onto ferns, dust and insects drifting in the beam.",
+      "type": "video",
+      "move": "push",
+      "lens": "24",
+      "light": "open",
+      "look": "photo",
+      "format": "16:9",
+      "seconds": "10"
+    },
+    {
+      "id": "storm",
+      "title": "Storm front",
+      "scene": "A wall of dark cloud turns slowly above an empty plain.",
+      "type": "video",
+      "move": "tilt",
+      "lens": "24",
+      "light": "overcast",
+      "look": "film",
+      "format": "16:9",
+      "seconds": "10"
+    },
+    {
+      "id": "peak",
+      "title": "Last light",
+      "scene": "Red evening light climbs a bare mountain ridge until only the tip glows.",
+      "type": "video",
+      "move": "pull",
+      "lens": "50",
+      "light": "golden",
+      "look": "photo",
+      "format": "16:9",
+      "seconds": "10"
+    },
+    {
+      "id": "harbour",
+      "title": "Grey harbour",
+      "scene": "A city climbs the hill behind a harbour while one mast crosses the frame.",
+      "type": "video",
+      "move": "pan",
+      "lens": "50",
+      "light": "overcast",
+      "look": "mono",
+      "format": "16:9",
+      "seconds": "8"
+    },
+    {
+      "id": "nebula",
+      "title": "Around a star",
+      "scene": "Glowing gas folds around a blue star, small stars passing in front.",
+      "type": "video",
+      "move": "orbit",
+      "lens": "35",
+      "light": "open",
+      "look": "photo",
+      "format": "16:9",
+      "seconds": "10"
+    },
+    {
+      "id": "oil",
+      "title": "Oil on water",
+      "scene": "Drops of oil drift on water above bright paint, joining and splitting.",
+      "type": "video",
+      "move": "still",
+      "lens": "macro",
+      "light": "window",
+      "look": "photo",
+      "format": "16:9",
+      "seconds": "5"
+    },
+    {
+      "id": "folds",
+      "title": "Blue folds",
+      "scene": "Thin blue sheets roll over each other like slow waves.",
+      "type": "video",
+      "move": "pan",
+      "lens": "35",
+      "light": "blue",
+      "look": "photo",
+      "format": "16:9",
+      "seconds": "8"
+    },
+    {
+      "id": "waves",
+      "title": "Violet dusk",
+      "scene": "Smooth violet and orange waves rise and settle, no horizon in sight.",
+      "type": "video",
+      "move": "orbit",
+      "lens": "24",
+      "light": "neon",
+      "look": "photo",
+      "format": "16:9",
+      "seconds": "8"
+    },
+    {
+      "id": "dust",
+      "title": "Red beam",
+      "scene": "A red beam sweeps a dark wall covered in fine dust, scratches flashing as it passes.",
+      "type": "video",
+      "move": "hand",
+      "lens": "macro",
+      "light": "open",
+      "look": "film",
+      "format": "16:9",
+      "seconds": "5"
+    }
+  ]
 }

@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { PLANS, SHOTS } from '../web/src/lib/studioEngine.js';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const BACKUP_DIR = path.join(ROOT_DIR, 'data', 'backups');
@@ -24,16 +25,8 @@ export function createBackup() {
     timestamp: new Date().toISOString(),
     creator: '11Hopem',
     platforms: ['web', 'ios', 'android'],
-    pricingTiers: [
-      { id: 'plan_starter', price: 19, credits: 120 },
-      { id: 'plan_pro', price: 49, credits: 450 },
-      { id: 'plan_enterprise', price: 149, credits: 1800 }
-    ],
-    rules: {
-      freeTrialLimit: 1,
-      paywallEnforced: true,
-      backend: 'Supabase PostgreSQL RLS'
-    }
+    plannedPrices: PLANS,
+    sampleShots: SHOTS
   };
 
   const jsonString = JSON.stringify(payload, null, 2);

@@ -1,370 +1,122 @@
 /**
  * Created by 11Hopem
- * Copyright (c) 2026 11Hopem. All rights reserved.
- * Licensed under 11Hopem Proprietary License.
  */
+export const TYPES = [{ id: 'video', label: 'Video' }, { id: 'photo', label: 'Photo' }];
 
-import { studioStore } from './supabaseClient.js';
-
-export const POPULAR_AI_SHOWCASE = [
-  {
-    id: 'vid-01',
-    type: 'video',
-    title: 'Cyberpunk Neo-Tokyo Rain',
-    category: 'cyberpunk',
-    categoryLabel: 'Cyberpunk VFX',
-    prompt: 'Cinematic hyper-detailed neo-Tokyo cyberpunk alley at night, torrential neon rain, holographic dragons swimming through skyscrapers, 8k raw footage, 35mm anamorphic',
-    model: '11Cinema-Ultra-v2',
-    videoUrl: '/videos/cyberpunk-tokyo.mp4',
-    thumbnail: '/videos/thumbnails/cyberpunk-tokyo.jpg',
-    aspectRatio: '16:9',
-    duration: '0:05',
-    quality: '4K 60FPS',
-    views: '48.2K',
-    likes: '8.4K',
-    tag: 'Trending AI Cinema'
-  },
-  {
-    id: 'vid-02',
-    type: 'video',
-    title: 'Quantum Abyss Leviathan',
-    category: 'surreal',
-    categoryLabel: 'Surreal VFX',
-    prompt: 'Bioluminescent colossal whale navigating through liquid crystalline starlight in deep space, glowing tentacles, slow motion ethereal cinematic lighting',
-    model: '11Luma-Diffusion-X',
-    videoUrl: '/videos/quantum-abyss.mp4',
-    thumbnail: '/videos/thumbnails/quantum-abyss.jpg',
-    aspectRatio: '16:9',
-    duration: '0:04',
-    quality: '8K HDR',
-    views: '62.9K',
-    likes: '14.1K',
-    tag: 'Editor Choice'
-  },
-  {
-    id: 'vid-03',
-    type: 'video',
-    title: 'Solarpunk Titan Redwood',
-    category: 'nature',
-    categoryLabel: 'Nature & Wildlife',
-    prompt: 'Towering biomechanical glass redwood trees absorbing sunlight, solar particles shimmering in mist, drone tracking shot at golden hour',
-    model: '11Sora-Gen-Prime',
-    videoUrl: '/videos/solarpunk-forest.mp4',
-    thumbnail: '/videos/thumbnails/solarpunk-forest.jpg',
-    aspectRatio: '16:9',
-    duration: '0:05',
-    quality: '4K UHD',
-    views: '33.4K',
-    likes: '6.7K',
-    tag: 'Photorealistic'
-  },
-  {
-    id: 'vid-04',
-    type: 'video',
-    title: 'Desert Mirage Hypercar',
-    category: 'cinema',
-    categoryLabel: 'Cinematic Film',
-    prompt: 'Liquid mercury hypercar cruising across obsidian desert at twilight, heat distortion, trailing cyan lasers, 24fps cinema pan',
-    model: '11Kling-Motion-Studio',
-    videoUrl: '/videos/desert-hypercar.mp4',
-    thumbnail: '/videos/thumbnails/desert-hypercar.jpg',
-    aspectRatio: '16:9',
-    duration: '0:06',
-    quality: 'Cinema 4K',
-    views: '51.8K',
-    likes: '9.3K',
-    tag: 'Motion VFX'
-  },
-  {
-    id: 'vid-05',
-    type: 'video',
-    title: 'Obsidian Oracle Awakening',
-    category: 'fashion',
-    categoryLabel: 'Fashion & Character',
-    prompt: 'Hyper-realistic cybernetic oracle sculpted from obsidian and radiant gold filigree, glowing neon eyes awakening, dynamic cinematic dolly push, 8k',
-    model: '11Runway-Gen3-Alpha',
-    videoUrl: '/videos/obsidian-oracle.mp4',
-    thumbnail: '/videos/thumbnails/obsidian-oracle.jpg',
-    aspectRatio: '16:9',
-    duration: '0:05',
-    quality: '8K Master',
-    views: '71.5K',
-    likes: '18.9K',
-    tag: 'AI Character'
-  },
-  {
-    id: 'vid-06',
-    type: 'video',
-    title: 'Quantum Neural Synapse',
-    category: 'surreal',
-    categoryLabel: 'Surreal VFX',
-    prompt: 'Macro camera fly-through inside quantum neural processor, pulsing violet and emerald synapses, data streams flowing at speed of light, cinematic motion',
-    model: '11FLUX-Motion-Pro',
-    videoUrl: '/videos/neon-synapse.mp4',
-    thumbnail: '/videos/thumbnails/neon-synapse.jpg',
-    aspectRatio: '16:9',
-    duration: '0:04',
-    quality: 'Micro 8K',
-    views: '39.0K',
-    likes: '7.8K',
-    tag: 'Quantum VFX'
-  },
-  {
-    id: 'vid-07',
-    type: 'video',
-    title: 'Cosmic Singularity Disk',
-    category: 'cinema',
-    categoryLabel: 'Cinematic Film',
-    prompt: 'Interstellar accretion disk spinning around supermassive black hole, gravitational lensing bending starlight, epic cinematic slow motion 60fps',
-    model: '11Hailuo-MiniMax',
-    videoUrl: '/videos/cosmic-blackhole.mp4',
-    thumbnail: '/videos/thumbnails/cosmic-blackhole.jpg',
-    aspectRatio: '16:9',
-    duration: '0:05',
-    quality: 'IMAX 60fps',
-    views: '84.1K',
-    likes: '22.3K',
-    tag: 'Sci-Fi Epic'
-  },
-  {
-    id: 'vid-08',
-    type: 'video',
-    title: 'Cyber Samurai Rain Duel',
-    category: 'cyberpunk',
-    categoryLabel: 'Cyberpunk VFX',
-    prompt: 'Cyber samurai with energized plasma katana in torrential rain, neon reflections on wet asphalt, dramatic low-angle camera roll',
-    model: '11Pika-Cinematic-v2',
-    videoUrl: '/videos/cyber-samurai.mp4',
-    thumbnail: '/videos/thumbnails/cyber-samurai.jpg',
-    aspectRatio: '16:9',
-    duration: '0:04',
-    quality: '4K Action',
-    views: '56.7K',
-    likes: '12.8K',
-    tag: 'Action Motion'
-  },
-  {
-    id: 'vid-09',
-    type: 'video',
-    title: 'Emerald Crystal Dragon',
-    category: 'anime3d',
-    categoryLabel: '3D & Anime Animation',
-    prompt: 'A cute baby emerald dragon sitting on glowing crystals, 3D Pixar animation, expressive eyes, subsurface scattering, Disney 4K',
-    model: '11Pixar-Motion-3D',
-    videoUrl: '/videos/pixar-dragon.mp4',
-    thumbnail: '/videos/thumbnails/pixar-dragon.jpg',
-    aspectRatio: '16:9',
-    duration: '0:05',
-    quality: 'Pixar 4K',
-    views: '92.4K',
-    likes: '31.2K',
-    tag: '3D Animation'
-  },
-  {
-    id: 'vid-10',
-    type: 'video',
-    title: 'Bioluminescent Neon Tiger',
-    category: 'nature',
-    categoryLabel: 'Nature & Wildlife',
-    prompt: 'Majestic Siberian tiger with glowing neon cyber stripes prowling through misty bioluminescent jungle, cinematic national geographic 8K',
-    model: '11Sora-Gen-Prime',
-    videoUrl: '/videos/neon-tiger.mp4',
-    thumbnail: '/videos/thumbnails/neon-tiger.jpg',
-    aspectRatio: '16:9',
-    duration: '0:06',
-    quality: 'National Geo 8K',
-    views: '77.8K',
-    likes: '25.4K',
-    tag: 'Wildlife 8K'
-  },
-  {
-    id: 'vid-11',
-    type: 'video',
-    title: 'Floating Aurora Islands',
-    category: 'surreal',
-    categoryLabel: 'Surreal VFX',
-    prompt: 'Floating crystalline islands suspended in aurora borealis night sky, waterfalls cascading into stardust, epic studio ghibli fantasy',
-    model: '11Luma-Diffusion-X',
-    videoUrl: '/videos/crystal-islands.mp4',
-    thumbnail: '/videos/thumbnails/crystal-islands.jpg',
-    aspectRatio: '16:9',
-    duration: '0:05',
-    quality: 'Dreamscape 4K',
-    views: '64.3K',
-    likes: '17.6K',
-    tag: 'Fantasy Epic'
-  },
-  {
-    id: 'vid-12',
-    type: 'video',
-    title: 'Liquid Holographic Silk',
-    category: 'fashion',
-    categoryLabel: 'Fashion & Character',
-    prompt: 'Futuristic high-fashion model wearing iridescent holographic liquid silk gown, slow motion wind, dramatic studio lighting, Vogue 8K',
-    model: '11FLUX-Motion-Pro',
-    videoUrl: '/videos/fashion-silk.mp4',
-    thumbnail: '/videos/thumbnails/fashion-silk.jpg',
-    aspectRatio: '16:9',
-    duration: '0:05',
-    quality: 'Vogue 8K',
-    views: '58.9K',
-    likes: '16.4K',
-    tag: 'Haute Couture'
-  },
-  {
-    id: 'vid-13',
-    type: 'video',
-    title: 'Steampunk Cloud Armada',
-    category: 'cinema',
-    categoryLabel: 'Cinematic Film',
-    prompt: 'Colossal brass steampunk airship armada navigating through golden storm clouds, propellers spinning, atmospheric volumetric god rays',
-    model: '11Cinema-Ultra-v2',
-    videoUrl: '/videos/steampunk-armada.mp4',
-    thumbnail: '/videos/thumbnails/steampunk-armada.jpg',
-    aspectRatio: '16:9',
-    duration: '0:05',
-    quality: 'IMAX Cinema',
-    views: '49.1K',
-    likes: '11.9K',
-    tag: 'Steampunk Film'
-  },
-  {
-    id: 'vid-14',
-    type: 'video',
-    title: 'Subterranean Mecha Titan',
-    category: 'cyberpunk',
-    categoryLabel: 'Cyberpunk VFX',
-    prompt: 'Gigantic armored mecha titan undergoing power initialization in subterranean hangar, steam venting, glowing reactor core, IMAX scale',
-    model: '11Kling-Motion-Studio',
-    videoUrl: '/videos/cyber-mecha.mp4',
-    thumbnail: '/videos/thumbnails/cyber-mecha.jpg',
-    aspectRatio: '16:9',
-    duration: '0:05',
-    quality: 'Mecha 4K',
-    views: '81.6K',
-    likes: '27.5K',
-    tag: 'Sci-Fi Mecha'
-  },
-  {
-    id: 'vid-15',
-    type: 'video',
-    title: 'Zero-G Liquid Gold Spheres',
-    category: 'surreal',
-    categoryLabel: 'Surreal VFX',
-    prompt: 'Hypnotic molten liquid gold spheres morphing and colliding in zero gravity against obsidian background, ray-traced reflections',
-    model: '11Runway-Gen3-Alpha',
-    videoUrl: '/videos/liquid-gold-morph.mp4',
-    thumbnail: '/videos/thumbnails/liquid-gold-morph.jpg',
-    aspectRatio: '16:9',
-    duration: '0:04',
-    quality: 'Fluid 4K 60fps',
-    views: '43.7K',
-    likes: '10.4K',
-    tag: 'Motion Design'
-  },
-  {
-    id: 'vid-16',
-    type: 'video',
-    title: 'Cyberpunk Geisha Oracle',
-    category: 'anime3d',
-    categoryLabel: '3D & Anime Animation',
-    prompt: 'Cyberpunk android geisha with porcelain faceplates, glowing fiber-optic cherry blossoms, cinematic anamorphic bokeh, 35mm lens',
-    model: '11Cinema-Ultra-v2',
-    videoUrl: '/videos/cyberpunk-geisha.mp4',
-    thumbnail: '/videos/thumbnails/cyberpunk-geisha.jpg',
-    aspectRatio: '16:9',
-    duration: '0:05',
-    quality: 'Anamorphic 8K',
-    views: '73.2K',
-    likes: '21.9K',
-    tag: 'Anime Cinema'
-  }
+export const MOVES = [
+  { id: 'push', label: 'Push in', prompt: 'slow push in toward the subject', says: 'The camera moves closer. Attention narrows, tension grows.' },
+  { id: 'pull', label: 'Pull back', prompt: 'slow pull back that reveals the surroundings', says: 'The camera moves away and shows where we are.' },
+  { id: 'pan', label: 'Pan', prompt: 'slow pan from left to right', says: 'The camera turns sideways and follows the line of the scene.' },
+  { id: 'tilt', label: 'Tilt up', prompt: 'slow tilt up', says: 'The camera looks up. Things feel taller.' },
+  { id: 'orbit', label: 'Orbit', prompt: 'slow orbit around the subject', says: 'The camera circles the subject and gives it weight.' },
+  { id: 'crane', label: 'Crane up', prompt: 'the camera rises on a crane and looks down', says: 'The camera rises. Good for an opening or an ending.' },
+  { id: 'hand', label: 'Handheld', prompt: 'handheld camera with a slight natural sway', says: 'The camera breathes. It feels like somebody is there.' },
+  { id: 'still', label: 'Locked off', prompt: 'static camera on a tripod', says: 'The camera stays put. Only the scene moves.' }
 ];
 
-export async function generateContent({ prompt, type = 'video', model = '11Cinema-Ultra-v2', aspectRatio = '16:9' }) {
-  if (!prompt || typeof prompt !== 'string' || prompt.trim().length === 0) {
-    throw new Error('Prompt cannot be empty');
-  }
+export const LENSES = [
+  { id: '24', label: '24mm, wide', prompt: 'wide 24mm lens', zoom: 1 },
+  { id: '35', label: '35mm, natural', prompt: '35mm lens', zoom: 1.12 },
+  { id: '50', label: '50mm, like the eye', prompt: '50mm lens', zoom: 1.28 },
+  { id: '85', label: '85mm, portrait', prompt: '85mm lens, shallow depth of field', zoom: 1.5 },
+  { id: 'macro', label: 'Macro, very close', prompt: 'macro lens, very shallow depth of field', zoom: 1.9 }
+];
 
-  // 1. AI Director Copilot provides free creative consultation & prompt engineering
-  if (type === 'chat') {
-    const copilotAdvice = promptCopilotChat(prompt);
-    const record = studioStore.recordGeneration({
-      prompt,
-      type: 'chat',
-      model: model || '11Director-Copilot-v2',
-      aspectRatio: 'N/A',
-      outputUrl: copilotAdvice,
-      thumbnail: '',
-      status: 'completed'
-    });
-    return {
-      success: true,
-      data: record,
-      remainingWallet: studioStore.wallet
-    };
-  }
+export const LIGHTS = [
+  { id: 'open', label: 'Leave it open', prompt: '' },
+  { id: 'golden', label: 'Golden hour', prompt: 'golden hour, long warm shadows' },
+  { id: 'blue', label: 'Blue hour', prompt: 'blue hour, soft cool light' },
+  { id: 'noon', label: 'Hard midday sun', prompt: 'hard midday sun, crisp shadows' },
+  { id: 'window', label: 'Light from a window', prompt: 'soft light from a window on one side' },
+  { id: 'overcast', label: 'Overcast', prompt: 'flat overcast light, no hard shadows' },
+  { id: 'neon', label: 'Neon at night', prompt: 'neon signs at night, coloured reflections' },
+  { id: 'candle', label: 'One candle', prompt: 'a single warm candle, deep shadows' }
+];
 
-  // 2. Verify Credit / Free Trial allowance for Video & Photo Generative synthesis
-  const permission = studioStore.canGenerate();
-  if (!permission.allowed) {
-    return {
-      success: false,
-      error: 'PAYWALL_TRIGGERED',
-      message: 'You have consumed your 1 free generation. Please choose a creator subscription plan to continue creating.',
-      requiresUpgrade: true
-    };
-  }
+export const LOOKS = [
+  { id: 'photo', label: 'Photoreal', prompt: 'photorealistic' },
+  { id: 'film', label: '16mm film', prompt: '16mm film, visible grain, soft highlights' },
+  { id: 'mono', label: 'Black and white', prompt: 'black and white, rich mid-tones' },
+  { id: 'drawn', label: 'Hand-drawn', prompt: 'hand-drawn animation, painted backgrounds' },
+  { id: 'clay', label: 'Stop motion', prompt: 'clay stop motion, visible fingerprints' }
+];
 
-  // 3. Consume generation credit (free trial or paid)
-  studioStore.consumeGenerationCredit();
+export const FORMATS = [
+  { id: '16:9', label: '16:9, screen' }, { id: '9:16', label: '9:16, phone' },
+  { id: '1:1', label: '1:1, square' }, { id: '21:9', label: '21:9, cinema' }
+];
 
-  // 4. Synthesize result
-  let outputUrl = '';
-  let thumbnail = '';
+export const LENGTHS = [{ id: '5', label: '5 seconds' }, { id: '8', label: '8 seconds' }, { id: '10', label: '10 seconds' }];
 
-  if (type === 'video') {
-    const videoPool = POPULAR_AI_SHOWCASE.map(v => ({ videoUrl: v.videoUrl, thumbnail: v.thumbnail }));
-    const picked = videoPool[Math.floor(Math.random() * videoPool.length)];
-    outputUrl = picked.videoUrl;
-    thumbnail = picked.thumbnail;
-  } else if (type === 'photo') {
-    const photoPool = [
-      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80'
-    ];
-    outputUrl = photoPool[Math.floor(Math.random() * photoPool.length)];
-    thumbnail = outputUrl;
-  } else {
-    // Chat response
-    outputUrl = `AI Director Analysis: For the prompt "${prompt}", we recommend 35mm anamorphic framing with high key cyber lighting and volumetric mist.`;
-  }
+export const FIELDS = { type: TYPES, move: MOVES, lens: LENSES, light: LIGHTS, look: LOOKS, format: FORMATS, seconds: LENGTHS };
 
-  const record = studioStore.recordGeneration({
-    prompt,
-    type,
-    model,
-    aspectRatio,
-    outputUrl,
-    thumbnail,
-    status: 'completed'
-  });
+export const PLANS = [
+  { id: 'plan_starter', name: 'Starter', price: 19, videos: 120 },
+  { id: 'plan_pro', name: 'Pro', price: 49, videos: 450 },
+  { id: 'plan_agency', name: 'Agency', price: 149, videos: 1800 }
+];
 
-  return {
-    success: true,
-    data: record,
-    remainingWallet: studioStore.wallet
-  };
+const sample = (id, title, scene, move, lens, light, look = 'photo', seconds = '8') => ({ id, title, scene, type: 'video', move, lens, light, look, format: '16:9', seconds });
+
+export const SHOTS = [
+  sample('tiger', 'The stare', 'A tiger stands between two trees, looks straight into the lens and turns one ear.', 'push', '85', 'open'),
+  sample('valley', 'First light', 'Fog lifts off a river between two granite cliffs, a line of pines in front.', 'pan', '35', 'golden', 'photo', '10'),
+  sample('castle', 'Castle in fog', 'An old castle rises out of morning fog, one flag moving on the highest tower.', 'crane', '35', 'overcast'),
+  sample('forest', 'Into the forest', 'Light falls through wet pines onto ferns, dust and insects drifting in the beam.', 'push', '24', 'open', 'photo', '10'),
+  sample('storm', 'Storm front', 'A wall of dark cloud turns slowly above an empty plain.', 'tilt', '24', 'overcast', 'film', '10'),
+  sample('peak', 'Last light', 'Red evening light climbs a bare mountain ridge until only the tip glows.', 'pull', '50', 'golden', 'photo', '10'),
+  sample('harbour', 'Grey harbour', 'A city climbs the hill behind a harbour while one mast crosses the frame.', 'pan', '50', 'overcast', 'mono'),
+  sample('nebula', 'Around a star', 'Glowing gas folds around a blue star, small stars passing in front.', 'orbit', '35', 'open', 'photo', '10'),
+  sample('oil', 'Oil on water', 'Drops of oil drift on water above bright paint, joining and splitting.', 'still', 'macro', 'window', 'photo', '5'),
+  sample('folds', 'Blue folds', 'Thin blue sheets roll over each other like slow waves.', 'pan', '35', 'blue'),
+  sample('waves', 'Violet dusk', 'Smooth violet and orange waves rise and settle, no horizon in sight.', 'orbit', '24', 'neon'),
+  sample('dust', 'Red beam', 'A red beam sweeps a dark wall covered in fine dust, scratches flashing as it passes.', 'hand', 'macro', 'open', 'film', '5')
+];
+
+const pick = (list, id) => list.find((item) => item.id === id) ?? list[0];
+const clean = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
+
+export function readShot(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const shot = { id: clean(raw.id).slice(0, 40), title: clean(raw.title).slice(0, 80), scene: clean(raw.scene).slice(0, 600) };
+  for (const [field, list] of Object.entries(FIELDS)) shot[field] = pick(list, String(raw[field])).id;
+  return shot;
 }
 
-export function promptCopilotChat(userQuery) {
-  const queryLower = userQuery.toLowerCase();
-  if (queryLower.includes('video') || queryLower.includes('camera')) {
-    return '🎬 **Director Advice:** Use camera movement keywords like "slow-push dolly", "anamorphic 35mm f/1.4", "volumetric volumetric shafts of light" to get cinematic motion in your AI video.';
-  }
-  if (queryLower.includes('photo') || queryLower.includes('midjourney') || queryLower.includes('portrait')) {
-    return '📸 **Lighting Tip:** For award-winning portraits, specify "Rembrandt lighting, 8k octane render, Hasselblad 100mm f/2.8, skin pore detail, subtle rim lighting".';
-  }
-  return `✨ **11Takes Prompt Enhancer:** Refined prompt: "${userQuery}, ultra-high fidelity, photorealistic textures, dynamic atmospheric haze, award-winning lighting, 8k master edition".`;
+export function buildPrompt(shot) {
+  const lens = pick(LENSES, shot.lens).prompt;
+  const light = pick(LIGHTS, shot.light).prompt;
+  const video = shot.type !== 'photo';
+  const scene = clean(shot.scene).replace(/[.,;:\s]+$/, '');
+  return [
+    scene && `${scene}.`,
+    `Camera: ${video ? `${pick(MOVES, shot.move).prompt}, ` : ''}${lens}.`,
+    light && `Light: ${light}.`,
+    `Look: ${pick(LOOKS, shot.look).prompt}.`,
+    video ? `Format: ${shot.format}, ${shot.seconds} seconds, one continuous shot.` : `Format: ${shot.format} still image.`
+  ].filter(Boolean).join(' ');
 }
+
+export function summary(shot) {
+  const lens = pick(LENSES, shot.lens).label.split(',')[0];
+  return shot.type === 'photo' ? `Photo, ${lens}, ${shot.format}` : `${pick(MOVES, shot.move).label}, ${lens}, ${shot.seconds} s`;
+}
+
+const RULES = [
+  [/\b(pixar|disney|ghibli|marvel|dreamworks|star wars|lego|pokemon|vogue|national geographic)\b/i, 'Leave studio and brand names out. Describe the style in your own words; some tools refuse the name and the result can break copyright.'],
+  [/\b(4k|8k|ultra|hyper-?realistic|masterpiece|award-winning|best quality|trending|epic)\b/i, 'Words like “8k” or “masterpiece” add nothing. Spend them on texture, colour or weather.'],
+  [/\b(zoom|pans?|panning|dolly|tracking shot|drone|orbits?|crane|handheld)\b/i, 'The scene already names a camera move. Keep that in the camera choice, otherwise two moves fight.'],
+  [/\b(then|after that|afterwards|next|suddenly|meanwhile)\b/i, 'One shot holds one action. Put what happens next into its own shot.']
+];
+
+export function notes(shot) {
+  const scene = clean(shot.scene);
+  const words = scene ? scene.split(' ').length : 0;
+  const found = [];
+  if (words < 6) found.push('Say who or what is in the frame, where it is and what it does.');
+  if (words > 60) found.push('Long scenes drift. Keep one action here and give the rest its own shot.');
+  for (const [rule, text] of RULES) if ((shot.type !== 'photo' || rule !== RULES[3][0]) && rule.test(scene)) found.push(text);
+  return found;
+}
+
+export const shotList = (shots) => shots.map((shot, at) => `Shot ${at + 1}: ${shot.title}\n${summary(shot)}\n${buildPrompt(shot)}\n`).join('\n');

@@ -1,560 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
 <!-- Created by 11Hopem -->
-<!-- Copyright (c) 2026 11Hopem. All rights reserved. -->
-<!-- Licensed under 11Hopem Proprietary License. -->
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>11Takes — Next-Gen AI Cinema & Visual Studio (Web, iOS, Android)</title>
-  
-  <!-- SEO & Social Meta -->
-  <meta name="description" content="Generate mind-bending AI cinema videos, ultra photorealistic photos, and multi-agent chat prompts. Cross-platform studio on Web, iOS SwiftUI, and Android Jetpack Compose." />
-  <meta name="keywords" content="11aicreate, ai video generator, text to video, sora ai, luma dream machine, flux photo, ai cinema, 11hopem" />
-  <meta name="author" content="11Hopem" />
-  <link rel="canonical" href="https://create.11hopem.com" />
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://create.11hopem.com" />
-  <meta property="og:title" content="11Takes — Next-Gen AI Cinema & Visual Studio" />
-  <meta property="og:description" content="Generate mind-bending AI cinema videos and 8K photos. Powered by 11Hopem Unified Cloud." />
-  <meta property="og:image" content="https://create.11hopem.com/og-image.png" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="11Takes — Next-Gen AI Cinema & Visual Studio" />
-  <meta name="twitter:description" content="Mind-bending AI cinema videos, photorealistic renders, and cross-platform native engines." />
-  <meta name="twitter:image" content="https://create.11hopem.com/og-image.png" />
-
-  <!-- Favicons -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
-
-
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="/style.css" />
-
-  <!-- Structured Data JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "11Takes",
-    "operatingSystem": "Web, iOS 17+, Android 14+",
-    "applicationCategory": "MultimediaApplication",
-    "description": "Next-Gen AI Cinema Video, Photo, and Creative Copilot Studio by 11Hopem.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD",
-      "description": "1 Free Generation Trial included"
-    },
-    "author": {
-      "@type": "Organization",
-      "name": "11Hopem",
-      "url": "https://11hopem.com"
-    }
-  }
-  </script>
-
-  <meta name="google-site-verification" content="gDRdDHSSNPNIurjTAFlvg4R4-66AzqbBPH0dDWSJ5xc">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11Takes: see the camera move before you generate</title>
+<meta name="description" content="Describe the scene, choose the camera move, the lens and the light, and watch the frame move. 11Takes writes the prompt to paste into your AI video tool.">
+<meta name="google-site-verification" content="gDRdDHSSNPNIurjTAFlvg4R4-66AzqbBPH0dDWSJ5xc">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="11Hopem">
+<meta name="theme-color" content="#120b26">
+<link rel="canonical" href="https://11takes.11hopem.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="11Takes">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="11Takes: see the camera move before you generate">
+<meta property="og:description" content="Choose the camera move, the lens and the light. 11Takes shows the move and writes the prompt for your AI video tool.">
+<meta property="og:url" content="https://11takes.11hopem.com/">
+<meta property="og:image" content="https://11takes.11hopem.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"11Takes","url":"https://11takes.11hopem.com/","description":"Shot builder for AI video and images: camera move, lens, light and the finished prompt.","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"en","author":{"@type":"Organization","name":"11Hopem","url":"https://11hopem.com"}}</script>
 </head>
 <body>
-
-  <!-- Film Grain Overlay & Directional Cinema Atmosphere (Impeccable Anti-Slop Layer) -->
-  <div class="film-grain" aria-hidden="true"></div>
-  <div class="cinema-ambient" aria-hidden="true"></div>
-
-  <!-- Navigation -->
-  <header class="navbar">
-    <a href="/" class="brand-link">
-      <img src="/logo.svg" alt="11Takes Logo" class="brand-logo-img" />
-      <span class="brand-name">11Takes</span>
-    </a>
-
-    <nav class="nav-links">
-      <a href="#studio" class="nav-link">Studio</a>
-      <a href="#showcase" class="nav-link">Viral Showcase</a>
-      <a href="#pricing" class="nav-link">Pricing</a>
-      <a href="#platforms" class="nav-link">iOS & Android</a>
-    </nav>
-
-    <div class="nav-actions">
-      <div id="creditPill" class="credit-pill">✨ 1 Free Trial Active</div>
-      <div id="userProfilePill" style="display:none; align-items:center; gap:8px;"></div>
-      <button id="btnOpenAuth" class="btn-secondary">Sign In</button>
-      <a href="#studio" class="btn-primary">Create Now</a>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <main>
-    <!-- Hero Section: Asymmetric Cinema Director Deck -->
-    <section class="hero">
-      <div class="hero-container">
-        <div class="hero-content">
-          <div class="hero-slate-badge">
-            <span class="slate-dot"></span>
-            <span class="slate-code">PROD: 11Takes // SCENE: 01 // 8K RAW</span>
-          </div>
-          
-          <h1 class="hero-title">
-            Direct High-Concept <br /><span class="hero-title-gradient">Cinema Motion</span> & Stills
-          </h1>
-          
-          <p class="hero-subtitle">
-            The multi-platform generative cinema studio. Craft Hollywood-grade camera movement, volumetric atmospheric lighting, and hyper-detailed photorealism with our unified neural engine.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#studio" class="btn-primary hero-btn-main">
-              <span class="btn-icon">⚡</span> Launch Studio (1 Free Trial)
-            </a>
-            <a href="#trending-gallery" class="btn-secondary hero-btn-sub">
-              <span>🎬</span> Explore 16 Viral Styles
-            </a>
-          </div>
-
-          <!-- Cinema Production Spec Chips -->
-          <div class="hero-spec-strip">
-            <div class="spec-chip">
-              <span class="spec-label">LATENCY</span>
-              <span class="spec-val">1.4s Cold GPU</span>
-            </div>
-            <div class="spec-divider"></div>
-            <div class="spec-chip">
-              <span class="spec-label">LENS PIPELINE</span>
-              <span class="spec-val">35mm Anamorphic</span>
-            </div>
-            <div class="spec-divider"></div>
-            <div class="spec-chip">
-              <span class="spec-label">PLATFORMS</span>
-              <span class="spec-val">Web • iOS • Android</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Side: Interactive Cinema Director Viewfinder HUD -->
-        <div class="hero-viewfinder-card">
-          <div class="viewfinder-frame">
-            <div class="viewfinder-corner top-left"></div>
-            <div class="viewfinder-corner top-right"></div>
-            <div class="viewfinder-corner bottom-left"></div>
-            <div class="viewfinder-corner bottom-right"></div>
-            <div class="viewfinder-crosshair"></div>
-
-            <!-- Viewfinder Telemetry Header -->
-            <div class="viewfinder-hud-top">
-              <div class="hud-rec-tag">
-                <span class="rec-dot"></span> REC
-              </div>
-              <div class="hud-timecode">00:04:12:18</div>
-              <div class="hud-fps-tag">24.000 FPS</div>
-            </div>
-
-            <!-- Embedded Live Camera Sample Video -->
-            <div class="viewfinder-media">
-              <video src="/videos/cyberpunk-tokyo.mp4" autoplay loop muted playsinline poster="/videos/thumbnails/cyberpunk-tokyo.jpg"></video>
-              <div class="viewfinder-lens-overlay">
-                <span>35mm T1.5 Anamorphic</span>
-                <span>ISO 800 • 1/48s</span>
-                <span>LUT: Neo-Tokyo Gold</span>
-              </div>
-            </div>
-
-            <!-- Viewfinder Interactive Prompt Strip -->
-            <div class="viewfinder-prompt-bar">
-              <div class="viewfinder-prompt-text">
-                "Cinematic hyper-detailed neo-Tokyo cyberpunk alley at night, torrential neon rain..."
-              </div>
-              <button class="btn-viewfinder-use" id="btnHeroUsePrompt">
-                Load Prompt ⚡
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Endless Dual Looping Video Showcase Strip: 35mm Film Reel -->
-    <section id="showcase" class="showcase-section">
-      <div class="showcase-header">
-        <span class="section-tag-gold">Live Feed</span>
-        <h2 class="section-title">Popular AI Cinema Reel</h2>
-        <p class="section-subtitle">Real-time animated cinema previews generated with Sora, Luma, Kling, Runway & FLUX</p>
-      </div>
-
-      <!-- Film Sprocket Edge Top -->
-      <div class="film-sprockets top" aria-hidden="true"></div>
-
-      <div class="video-marquee-container" style="margin-bottom: 14px;">
-        <div id="marqueeTrack1" class="video-marquee-track video-marquee-track-1">
-          <!-- Marquee Row 1 populated dynamically by app.js -->
-        </div>
-      </div>
-      <div class="video-marquee-container">
-        <div id="marqueeTrack2" class="video-marquee-track video-marquee-track-2">
-          <!-- Marquee Row 2 populated dynamically by app.js -->
-        </div>
-      </div>
-
-      <!-- Film Sprocket Edge Bottom -->
-      <div class="film-sprockets bottom" aria-hidden="true"></div>
-    </section>
-
-    <!-- Interactive AI Studio Console (DaVinci / Master HUD) -->
-    <section id="studio" class="studio-section">
-      <div class="studio-card">
-        <!-- Studio Console HUD Header -->
-        <div class="studio-hud-header">
-          <div class="studio-hud-title">
-            <span class="hud-indicator-dot"></span>
-            <span>CINEMA MASTER CONSOLE v2.4</span>
-          </div>
-          <div class="studio-hud-specs">
-            <span>ENGINE: TENSOR-GPU // 4K PIPELINE</span>
-          </div>
-        </div>
-
-        <div class="mode-tabs">
-          <button class="mode-tab active" data-mode="video">
-            <span class="tab-icon">🎬</span>
-            <span class="tab-label">AI Video Generator</span>
-            <span class="tab-badge">⌘1</span>
-          </button>
-          <button class="mode-tab" data-mode="photo">
-            <span class="tab-icon">📸</span>
-            <span class="tab-label">8K Stills Studio</span>
-            <span class="tab-badge">⌘2</span>
-          </button>
-          <button class="mode-tab" data-mode="chat">
-            <span class="tab-icon">💬</span>
-            <span class="tab-label">Director Copilot</span>
-            <span class="tab-badge">⌘3</span>
-          </button>
-        </div>
-
-        <!-- Tactile Quick Director Lens & Lighting Chips -->
-        <div class="director-chips-container" id="directorChipsContainer">
-          <span class="chips-label">Quick Director Tags:</span>
-          <div class="chips-scroll">
-            <button type="button" class="director-chip" data-append="cinematic 35mm anamorphic, volumetric lighting">🎥 35mm Anamorphic</button>
-            <button type="button" class="director-chip" data-append="slow-push dolly in, shallow depth of field, 24fps">🏎️ Slow Dolly In</button>
-            <button type="button" class="director-chip" data-append="golden hour atmospheric haze, god rays, high-end cinema render">🌅 Golden Hour Haze</button>
-            <button type="button" class="director-chip" data-append="torrential neon rain, cyber reflections on wet asphalt, 8k raw footage">🌧️ Cyber Neon Rain</button>
-            <button type="button" class="director-chip" data-append="drone tracking shot through towering redwood canopy">🦅 Drone Tracking</button>
-            <button type="button" class="director-chip" data-append="ultra-photorealistic, Hasselblad 100c, rembrandt portrait lighting">📸 Hasselblad 100c</button>
-          </div>
-        </div>
-
-        <textarea 
-          id="promptInput" 
-          class="prompt-box" 
-          placeholder="Describe your AI video: e.g. An astronaut exploring glowing purple caves on Europa, cinematic 35mm, slow dolly in..."
-        ></textarea>
-
-        <div class="studio-controls">
-          <div class="control-selectors">
-            <!-- Model Selection Dropdown -->
-            <select id="modelSelect" class="custom-select">
-              <option value="11Cinema-Ultra-v2">Model: 11Cinema Ultra v2 (Sora / Luma)</option>
-              <option value="11FLUX-Master-1.1">Model: 11FLUX Master (8K Photo)</option>
-              <option value="11Kling-Motion-Studio">Model: Kling Motion Cinema</option>
-            </select>
-
-            <!-- Aspect Ratio Selector (Native Select kept for scripts/tests) -->
-            <select id="ratioSelect" class="custom-select" style="display:none;">
-              <option value="16:9" selected>Aspect: 16:9 (Cinema)</option>
-              <option value="9:16">Aspect: 9:16 (TikTok / Reels)</option>
-              <option value="1:1">Aspect: 1:1 (Square)</option>
-              <option value="21:9">Aspect: 21:9 (Ultrawide)</option>
-            </select>
-
-            <!-- Tactile Aspect Ratio Pill Selector (UI/UX Pro Max) -->
-            <div class="ratio-pill-group" id="ratioPillGroup">
-              <button type="button" class="ratio-pill active" data-ratio="16:9">
-                <span class="ratio-box r-16-9"></span> 16:9
-              </button>
-              <button type="button" class="ratio-pill" data-ratio="9:16">
-                <span class="ratio-box r-9-16"></span> 9:16
-              </button>
-              <button type="button" class="ratio-pill" data-ratio="1:1">
-                <span class="ratio-box r-1-1"></span> 1:1
-              </button>
-              <button type="button" class="ratio-pill" data-ratio="21:9">
-                <span class="ratio-box r-21-9"></span> 21:9
-              </button>
-            </div>
-          </div>
-
-          <button id="btnGenerate" class="btn-generate">
-            <span class="btn-sparkle">✨</span>
-            <span>Generate (1 Free Trial Left)</span>
-          </button>
-        </div>
-
-        <!-- Rendered Result Container -->
-        <div id="resultArea" class="result-area">
-          <div id="resultContent"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Multi-Platform Architecture Section (Precision Spec Sheet) -->
-    <section id="platforms" class="platforms-section">
-      <div class="platforms-header">
-        <span class="section-tag-gold">Unified Engine</span>
-        <h2 class="section-title">One Cinema Backend, Three Native Experiences</h2>
-        <p class="section-subtitle">
-          All platforms synchronize instantaneously with our high-throughput Supabase PostgreSQL cluster, unified wallets, and hardware-accelerated video pipelines.
-        </p>
-      </div>
-
-      <div class="platforms-grid">
-        <div class="platform-card">
-          <div class="platform-card-top">
-            <div class="platform-icon-box">🌐</div>
-            <span class="platform-badge live">● Live in Prod</span>
-          </div>
-          <h3 class="platform-title">Web Cinema Studio</h3>
-          <p class="platform-desc">Next.js 15 App Router with high-performance video streaming, responsive cinema canvas, and instant download.</p>
-          <div class="platform-spec-list">
-            <div class="spec-row"><span>Framework</span><strong>Next.js 15 + Edge</strong></div>
-            <div class="spec-row"><span>Video Player</span><strong>HTML5 Canvas / H.264</strong></div>
-            <div class="spec-row"><span>State Sync</span><strong>Supabase Realtime</strong></div>
-          </div>
-        </div>
-
-        <div class="platform-card">
-          <div class="platform-card-top">
-            <div class="platform-icon-box">🍎</div>
-            <span class="platform-badge native">● Swift 6 Ready</span>
-          </div>
-          <h3 class="platform-title">iOS Native (SwiftUI)</h3>
-          <p class="platform-desc">Pure Swift 6 & SwiftUI architecture with AVPlayer haptics, StoreKit paywall bindings, and offline caching.</p>
-          <div class="platform-spec-list">
-            <div class="spec-row"><span>Language</span><strong>Swift 6 (iOS 17+)</strong></div>
-            <div class="spec-row"><span>Player</span><strong>AVPlayerLayer + Metal</strong></div>
-            <div class="spec-row"><span>Billing</span><strong>StoreKit 2 Native</strong></div>
-          </div>
-        </div>
-
-        <div class="platform-card">
-          <div class="platform-card-top">
-            <div class="platform-icon-box">🤖</div>
-            <span class="platform-badge compose">● Compose 1.7</span>
-          </div>
-          <h3 class="platform-title">Android Native (Compose)</h3>
-          <p class="platform-desc">Modern Kotlin & Jetpack Compose 1.7 UI, ExoPlayer video stream cards, Material3 dynamic theme, and Coroutines.</p>
-          <div class="platform-spec-list">
-            <div class="spec-row"><span>Language</span><strong>Kotlin 2.0 (API 24+)</strong></div>
-            <div class="spec-row"><span>Player</span><strong>ExoPlayer 2.9 Stream</strong></div>
-            <div class="spec-row"><span>Theme</span><strong>Material3 Cyber Theme</strong></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Picsart-Style Explore Popular AI Video Styles & Prompts -->
-    <section id="trending-gallery" class="trending-gallery-section">
-      <div class="gallery-header">
-        <div class="hero-pill" style="margin-bottom: 14px;">
-          <span>🎬 16 Video-Ready AI Styles & Prompts</span>
-        </div>
-        <h2 class="gallery-title">Explore Popular AI Video Generations</h2>
-        <p class="gallery-subtitle">
-          Browse rich moving video previews across 3D animation, cyberpunk, cinema film, wildlife, and surreal VFX. Click any video to inspect the prompt, or tap "Use Prompt" to load it straight into the 11Takes Studio.
-        </p>
-
-        <!-- Category Filter Tabs (Picsart Style) -->
-        <div class="gallery-filter-tabs">
-          <button class="gallery-tab active" data-category="all">
-            <span>🌟</span> All Styles (16)
-          </button>
-          <button class="gallery-tab" data-category="cinema">
-            <span>🎬</span> Cinematic Film
-          </button>
-          <button class="gallery-tab" data-category="cyberpunk">
-            <span>🦾</span> Cyberpunk & Sci-Fi
-          </button>
-          <button class="gallery-tab" data-category="anime3d">
-            <span>👾</span> 3D & Anime Animation
-          </button>
-          <button class="gallery-tab" data-category="nature">
-            <span>🌿</span> Nature & Wildlife
-          </button>
-          <button class="gallery-tab" data-category="surreal">
-            <span>💥</span> Surreal VFX & Morph
-          </button>
-          <button class="gallery-tab" data-category="fashion">
-            <span>👗</span> Fashion & Character
-          </button>
-        </div>
-      </div>
-
-      <!-- Responsive Video Grid -->
-      <div id="galleryGrid" class="gallery-grid">
-        <!-- Populated dynamically by app.js -->
-      </div>
-    </section>
-
-    <!-- Pricing & Paywall Plans -->
-    <section id="pricing" class="pricing-section">
-      <span style="font-size:12px; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:1px;">Transparent Pricing</span>
-      <h2 class="pricing-title">Scale Your Creative Vision</h2>
-      <p class="pricing-subtitle">Start with 1 Free Trial. Upgrade anytime for dedicated GPU queue priority and 8K cinema exports.</p>
-
-      <div class="pricing-grid">
-        <!-- Plan 1 -->
-        <div class="pricing-card">
-          <div>
-            <div class="plan-name">Creator Starter</div>
-            <div class="plan-price">$19 <span>/ month</span></div>
-            <ul class="plan-features">
-              <li>120 AI Cinema Video Credits</li>
-              <li>500 Ultra HD Photo Renders</li>
-              <li>Access to Luma & Sora Models</li>
-              <li>Full Commercial Usage Rights</li>
-              <li>1080p Full HD Exports</li>
-            </ul>
-          </div>
-          <button class="btn-secondary btn-subscribe" data-plan="plan_starter" style="width:100%; padding:12px;">Choose Starter</button>
-        </div>
-
-        <!-- Plan 2 (Featured) -->
-        <div class="pricing-card featured">
-          <div class="badge-popular">Most Popular</div>
-          <div>
-            <div class="plan-name">Pro Studio</div>
-            <div class="plan-price">$49 <span>/ month</span></div>
-            <ul class="plan-features">
-              <li>450 Ultra Video Generations</li>
-              <li>Unlimited AI Photos</li>
-              <li>Multi-Agent Director Chat Copilot</li>
-              <li>Director Mode & Custom Camera Controls</li>
-              <li>Priority Dedicated Cloud GPU (No Queue)</li>
-              <li>4K & 8K Cinema Upscaling</li>
-            </ul>
-          </div>
-          <button class="btn-primary btn-subscribe" data-plan="plan_pro" style="width:100%; padding:12px;">Upgrade to Pro Studio</button>
-        </div>
-
-        <!-- Plan 3 -->
-        <div class="pricing-card">
-          <div>
-            <div class="plan-name">Agency Enterprise</div>
-            <div class="plan-price">$149 <span>/ month</span></div>
-            <ul class="plan-features">
-              <li>1,800 Cinema Video Generations</li>
-              <li>Custom LoRA Model Training</li>
-              <li>Team Shared Workspaces</li>
-              <li>Full REST & GraphQL API Access</li>
-              <li>24/7 Dedicated Concierge Support</li>
-            </ul>
-          </div>
-          <button class="btn-secondary btn-subscribe" data-plan="plan_enterprise" style="width:100%; padding:12px;">Contact Agency</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Paywall Modal (Triggered after 1 free trial) -->
-  <div id="paywallModal" class="modal-overlay">
-    <div class="modal-content">
-      <button id="closePaywall" class="modal-close">&times;</button>
-      <div style="font-size:42px; margin-bottom:12px;">🔒</div>
-      <h3 style="font-size:24px; font-weight:800; margin-bottom:8px;">You've Used Your 1 Free Generation</h3>
-      <p style="color:var(--text-muted); font-size:14px; margin-bottom:24px;">
-        Unlock unlimited AI Cinema Video, 8K Photo creation, and Director Copilot with an 11Takes Pro subscription.
-      </p>
-
-      <div style="background:rgba(192, 188, 214,0.05); border:1px solid rgba(192, 188, 214,0.3); border-radius:14px; padding:16px; margin-bottom:20px; text-align:left;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <strong style="color:#fff; font-size:16px;">Pro Studio (Best Value)</strong>
-            <div style="font-size:12px; color:var(--text-muted);">450 Generations / Month • Priority GPU</div>
-          </div>
-          <span style="font-size:22px; font-weight:800; color:var(--accent-cyan);">$49/mo</span>
-        </div>
-      </div>
-
-      <button class="btn-primary btn-subscribe" data-plan="plan_pro" style="width:100%; padding:14px; font-size:16px; margin-bottom:12px;">
-        Subscribe & Continue Creating
-      </button>
-      <div style="font-size:12px; color:var(--text-muted);">Instant access • Cancel anytime • 256-bit Encrypted Checkout</div>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 48 138 160" width="22" height="26" aria-hidden="true"><path d="M0 48h38v160H0Z" fill="#fff"/><g transform="translate(54 0)"><g class="shape"><path d="M0 48L84 128L0 208Z" fill="#b9b3d0"/></g></g></svg><span>11Takes</span></a>
+  <nav class="links" id="links" popover aria-label="Sections"><a href="#studio">Studio</a><a href="#shots">Shots</a><a href="#pricing">Prices</a><a href="#questions">Questions</a></nav>
+  <button class="menu" type="button" popovertarget="links" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+</div></header>
+<section class="hero"><div class="wrap hero-grid">
+  <div class="hero-text">
+    <h1>See the camera move before you generate</h1>
+    <p>Describe the scene, then choose the move, the lens and the light. 11Takes shows the move and writes the prompt to paste into your AI video tool.</p>
+    <div class="actions"><a class="btn light" href="#studio">Build a shot</a><a class="btn quiet" href="#shots">See 12 shots</a></div>
   </div>
-
-  <!-- User Auth Modal (Supabase Auth) -->
-  <div id="authModal" class="modal-overlay">
-    <div class="modal-content">
-      <button id="closeAuth" class="modal-close">&times;</button>
-      <img src="/logo.svg" alt="11Takes" style="width:54px; height:54px; margin-bottom:16px;" />
-      <h3 style="font-size:22px; font-weight:800; margin-bottom:6px;">Sign In to 11Takes</h3>
-      <p style="color:var(--text-muted); font-size:13px; margin-bottom:20px;">
-        Synchronize your prompts and video gallery across Web, iOS, and Android.
-      </p>
-
-      <form id="authForm">
-        <input type="email" id="authEmail" class="input-field" placeholder="Enter your email address" required />
-        <button type="submit" class="btn-primary" style="width:100%; padding:12px; font-size:15px;">
-          Continue with Email / Magic Link
-        </button>
+  <div class="viewfinder" id="viewfinder">
+    <div class="frame" data-move="orbit" data-lens="35" data-seconds="8"><img src="/shots/castle.jpg" alt="An old castle in morning fog" width="1280" height="1000" fetchpriority="high"></div>
+    <div class="choices" role="group" aria-label="Camera move"><button class="choice" type="button" data-move="push" aria-pressed="false">Push in</button><button class="choice" type="button" data-move="pan" aria-pressed="false">Pan</button><button class="choice" type="button" data-move="tilt" aria-pressed="false">Tilt up</button><button class="choice" type="button" data-move="orbit" aria-pressed="true">Orbit</button><button class="choice" type="button" data-move="hand" aria-pressed="false">Handheld</button></div>
+    <p id="viewfinderSays" aria-live="polite">The camera circles the subject and gives it weight.</p>
+  </div>
+</div></section>
+<section class="story"><div class="wrap"><svg class="mark big" viewBox="0 48 138 160" width="259" height="300" aria-hidden="true"><path d="M0 48h38v160H0Z" fill="#2b2147"/><path class="second" d="M54 48h38v160H54Z" fill="#6f6695"/><g transform="translate(54 0)"><g class="shape"><path d="M0 48L84 128L0 208Z" fill="#6f6695"/></g></g></svg><p>The first 1 is you. <strong>The second is the play button.</strong></p></div></section>
+<main id="main">
+  <section class="section wrap" id="studio">
+    <h2>Build your shot</h2>
+    <p class="lead">Every choice shows in the frame at once, at the real length of the shot.</p>
+    <div class="builder after">
+      <form class="stack" id="shotForm">
+        <label class="field">The scene<textarea name="scene" rows="4" maxlength="600">A tiger stands between two trees, looks straight into the lens and turns one ear.</textarea><small>Who or what is in the frame, where, doing what. Plain words work best.</small></label>
+        <fieldset class="field"><legend>Make a</legend><div class="choices"><button class="choice" type="button" data-type="video" aria-pressed="true">Video</button><button class="choice" type="button" data-type="photo" aria-pressed="false">Photo</button></div></fieldset>
+        <fieldset class="field" data-video><legend>Camera move</legend><div class="choices"><button class="choice" type="button" data-move="push" aria-pressed="true">Push in</button><button class="choice" type="button" data-move="pull" aria-pressed="false">Pull back</button><button class="choice" type="button" data-move="pan" aria-pressed="false">Pan</button><button class="choice" type="button" data-move="tilt" aria-pressed="false">Tilt up</button><button class="choice" type="button" data-move="orbit" aria-pressed="false">Orbit</button><button class="choice" type="button" data-move="crane" aria-pressed="false">Crane up</button><button class="choice" type="button" data-move="hand" aria-pressed="false">Handheld</button><button class="choice" type="button" data-move="still" aria-pressed="false">Locked off</button></div></fieldset>
+        <div class="grid">
+          <label class="field">Lens<select name="lens"><option value="24">24mm, wide</option><option value="35">35mm, natural</option><option value="50">50mm, like the eye</option><option value="85" selected>85mm, portrait</option><option value="macro">Macro, very close</option></select></label>
+          <label class="field">Light<select name="light"><option value="open" selected>Leave it open</option><option value="golden">Golden hour</option><option value="blue">Blue hour</option><option value="noon">Hard midday sun</option><option value="window">Light from a window</option><option value="overcast">Overcast</option><option value="neon">Neon at night</option><option value="candle">One candle</option></select></label>
+          <label class="field">Look<select name="look"><option value="photo" selected>Photoreal</option><option value="film">16mm film</option><option value="mono">Black and white</option><option value="drawn">Hand-drawn</option><option value="clay">Stop motion</option></select></label>
+          <label class="field">Format<select name="format"><option value="16:9" selected>16:9, screen</option><option value="9:16">9:16, phone</option><option value="1:1">1:1, square</option><option value="21:9">21:9, cinema</option></select></label>
+          <label class="field" data-video>Length<select name="seconds"><option value="5">5 seconds</option><option value="8" selected>8 seconds</option><option value="10">10 seconds</option></select></label>
+        </div>
       </form>
-    </div>
-  </div>
-
-  <!-- Video Theater Modal (Picsart-Style Video Inspection) -->
-  <div id="theaterModal" class="modal-overlay">
-    <div class="modal-content theater-modal-content">
-      <button id="closeTheater" class="modal-close">&times;</button>
-      <div class="theater-player-wrapper">
-        <video id="theaterVideo" controls autoplay loop playsinline></video>
-      </div>
-      <div class="theater-details">
-        <div class="theater-badges">
-          <span id="theaterCategory" class="video-card-tag">Category</span>
-          <span id="theaterModel" class="badge-model">Model</span>
-          <span id="theaterQuality" class="badge-quality">Quality</span>
-        </div>
-        <h3 id="theaterTitle" style="font-size:22px; font-weight:800; margin: 12px 0 8px 0;"></h3>
-        <div style="background:rgba(43, 34, 69,0.7); border:1px solid var(--border-color); border-radius:12px; padding:14px; margin-bottom:16px; text-align:left;">
-          <span style="font-size:11px; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Prompt:</span>
-          <p id="theaterPrompt" style="color:#e8e6f1; font-size:14px; line-height:1.5; margin-top:4px;"></p>
-        </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <button id="btnTheaterUsePrompt" class="btn-primary" style="flex:1; padding:12px 20px; font-size:14px;">
-            ⚡ Use This Prompt in Studio
-          </button>
-          <button id="btnTheaterCopyPrompt" class="btn-secondary" style="padding:12px 18px; font-size:14px;">
-            📋 Copy Prompt
-          </button>
+      <div class="result">
+        <div class="stage"><div class="frame" id="frame" data-type="video" data-move="push" data-lens="85" data-light="open" data-look="photo" data-format="16:9" data-seconds="8"><img src="/shots/tiger.jpg" alt="The picture the camera moves over" width="1280" height="1120"></div></div>
+        <div class="result-text">
+          <p><strong id="caption">Push in, 85mm, 8 s</strong><br><span id="moveSays">The camera moves closer. Attention narrows, tension grows.</span></p>
+          <div class="actions"><label class="btn second small picture">Use your own picture<input id="picture" type="file" accept="image/*"></label><button class="btn second small motion" type="button" data-pause>Pause the moves</button></div>
+          <p class="hint">The frame previews camera, lens, light and format on a sample picture; your scene appears when your video tool makes it. Your own picture stays on this device.</p>
+          <div class="box">
+            <h3>Your prompt</h3>
+            <p id="prompt" aria-live="polite">A tiger stands between two trees, looks straight into the lens and turns one ear. Camera: slow push in toward the subject, 85mm lens, shallow depth of field. Look: photorealistic. Format: 16:9, 8 seconds, one continuous shot.</p>
+            <ul class="bars hint" id="notes"><li>One action, one camera. Ready to copy.</li></ul>
+            <div class="actions"><button class="btn small" id="copyPrompt" type="button">Copy the prompt</button><button class="btn second small" id="save" type="button">Save to my list</button></div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- Floating Feedback Toast -->
-  <div id="promptToast" class="prompt-toast">
-    <span id="toastIcon">✨</span>
-    <span id="toastMessage">Prompt loaded into Studio!</span>
-  </div>
-
-  <!-- Footer (Rule 9: Created by 11Hopem & https://11hopem.com) -->
-  <footer>
-    <div style="margin-bottom:12px;">
-      <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer">Created by <img data-signature src="assets/11hopem-on-dark.svg" alt="11Hopem" width="116" height="24" style="display:inline-block;vertical-align:middle;margin-left:.35em"></a>
+    <div class="saved" id="list">
+      <h3>Your shot list</h3>
+      <p class="lead" id="savedEmpty">Nothing saved yet. Save a few shots in order and you have a storyboard.</p>
+      <ol class="list" id="savedList"></ol>
+      <div class="actions" id="savedActions" hidden><button class="btn second small" id="copyAll" type="button">Copy the whole list</button><button class="btn second small" id="download" type="button">Download as text</button></div>
     </div>
-    <div>
-      Copyright &copy; 2026 <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer">11Hopem</a>. All rights reserved. Licensed under 11Hopem Proprietary License.
-    </div>
-  </footer>
+  </section>
 
-  <!-- App Script -->
-  <script type="module" src="/app.js"></script>
-  <script type="module" src="assets/signature.js"></script>
+  <section class="section tint" id="shots"><div class="wrap">
+    <div class="shots-head"><div><h2>Twelve shots to start from</h2><p class="lead">Each one plays its own camera move. The pictures are photographs we set in motion, not AI output.</p></div><button class="btn second small motion" type="button" data-pause>Pause the moves</button></div>
+    <ul class="shots after"><li><div class="frame" data-type="video" data-move="push" data-lens="85" data-light="open" data-look="photo" data-format="16:9" data-seconds="8"><img src="/shots/tiger.jpg" alt="" width="1280" height="1120" loading="lazy"></div><h3>The stare</h3><p>A tiger stands between two trees, looks straight into the lens and turns one ear.<small>Push in, 85mm, 8 s</small></p><div class="actions"><button class="btn second small" type="button" data-use="tiger">Use this shot</button><button class="link" type="button" data-take="tiger" aria-label="Copy the prompt of The stare">Copy</button></div></li>
+<li><div class="frame" data-type="video" data-move="pan" data-lens="35" data-light="golden" data-look="photo" data-format="16:9" data-seconds="10"><img src="/shots/valley.jpg" alt="" width="1280" height="854" loading="lazy"></div><h3>First light</h3><p>Fog lifts off a river between two granite cliffs, a line of pines in front.<small>Pan, 35mm, 10 s</small></p><div class="actions"><button class="btn second small" type="button" data-use="valley">Use this shot</button><button class="link" type="button" data-take="valley" aria-label="Copy the prompt of First light">Copy</button></div></li>
+<li><div class="frame" data-type="video" data-move="crane" data-lens="35" data-light="overcast" data-look="photo" data-format="16:9" data-seconds="8"><img src="/shots/castle.jpg" alt="" width="1280" height="1000" loading="lazy"></div><h3>Castle in fog</h3><p>An old castle rises out of morning fog, one flag moving on the highest tower.<small>Crane up, 35mm, 8 s</small></p><div class="actions"><button class="btn second small" type="button" data-use="castle">Use this shot</button><button class="link" type="button" data-take="castle" aria-label="Copy the prompt of Castle in fog">Copy</button></div></li>
+<li><div class="frame" data-type="video" data-move="push" data-lens="24" data-light="open" data-look="photo" data-format="16:9" data-seconds="10"><img src="/shots/forest.jpg" alt="" width="1280" height="853" loading="lazy"></div><h3>Into the forest</h3><p>Light falls through wet pines onto ferns, dust and insects drifting in the beam.<small>Push in, 24mm, 10 s</small></p><div class="actions"><button class="btn second small" type="button" data-use="forest">Use this shot</button><button class="link" type="button" data-take="forest" aria-label="Copy the prompt of Into the forest">Copy</button></div></li>
+<li><div class="frame" data-type="video" data-move="tilt" data-lens="24" data-light="overcast" data-look="film" data-format="16:9" data-seconds="10"><img src="/shots/storm.jpg" alt="" width="1280" height="1200" loading="lazy"></div><h3>Storm front</h3><p>A wall of dark cloud turns slowly above an empty plain.<small>Tilt up, 24mm, 10 s</small></p><div class="actions"><button class="btn second small" type="button" data-use="storm">Use this shot</button><button class="link" type="button" data-take="storm" aria-label="Copy the prompt of Storm front">Copy</button></div></li>
+<li><div class="frame" data-type="video" data-move="pull" data-lens="50" data-light="golden" data-look="photo" data-format="16:9" data-seconds="10"><img src="/shots/peak.jpg" alt="" width="1280" height="853" loading="lazy"></div><h3>Last light</h3><p>Red evening light climbs a bare mountain ridge until only the tip glows.<small>Pull back, 50mm, 10 s</small></p><div class="actions"><button class="btn second small" type="button" data-use="peak">Use this shot</button><button class="link" type="button" data-take="peak" aria-label="Copy the prompt of Last light">Copy</button></div></li>
+<li><div class="frame" data-type="video" data-move="pan" data-lens="50" data-light="overcast" data-look="mono" data-format="16:9" data-seconds="8"><img src="/shots/harbour.jpg" alt="" width="1280" height="890" loading="lazy"></div><h3>Grey harbour</h3><p>A city climbs the hill behind a harbour while one mast crosses the frame.<small>Pan, 50mm, 8 s</small></p><div class="actions"><button class="btn second small" type="button" data-use="harbour">Use this shot</button><button class="link" type="button" data-take="harbour" aria-label="Copy the prompt of Grey harbour">Copy</button></div></li>
+<li><div class="frame" data-type="video" data-move="orbit" data-lens="35" data-light="open" data-look="photo" data-format="16:9" data-seconds="10"><img src="/shots/nebula.jpg" alt="" width="1280" height="1106" loading="lazy"></div><h3>Around a star</h3><p>Glowing gas folds around a blue star, small stars passing in front.<small>Orbit, 35mm, 10 s</small></p><div class="actions"><button class="btn second small" type="button" data-use="nebula">Use this shot</button><button class="link" type="button" data-take="nebula" aria-label="Copy the prompt of Around a star">Copy</button></div></li>
+<li><div class="frame" data-type="video" data-move="still" data-lens="macro" data-light="window" data-look="photo" data-format="16:9" data-seconds="5"><img src="/shots/oil.jpg" alt="" width="1280" height="853" loading="lazy"></div><h3>Oil on water</h3><p>Drops of oil drift on water above bright paint, joining and splitting.<small>Locked off, Macro, 5 s</small></p><div class="actions"><button class="btn second small" type="button" data-use="oil">Use this shot</button><button class="link" type="button" data-take="oil" aria-label="Copy the prompt of Oil on water">Copy</button></div></li>
+<li><div class="frame" data-type="video" data-move="pan" data-lens="35" data-light="blue" data-look="photo" data-format="16:9" data-seconds="8"><img src="/shots/folds.jpg" alt="" width="1280" height="1200" loading="lazy"></div><h3>Blue folds</h3><p>Thin blue sheets roll over each other like slow waves.<small>Pan, 35mm, 8 s</small></p><div class="actions"><button class="btn second small" type="button" data-use="folds">Use this shot</button><button class="link" type="button" data-take="folds" aria-label="Copy the prompt of Blue folds">Copy</button></div></li>
+<li><div class="frame" data-type="video" data-move="orbit" data-lens="24" data-light="neon" data-look="photo" data-format="16:9" data-seconds="8"><img src="/shots/waves.jpg" alt="" width="1280" height="973" loading="lazy"></div><h3>Violet dusk</h3><p>Smooth violet and orange waves rise and settle, no horizon in sight.<small>Orbit, 24mm, 8 s</small></p><div class="actions"><button class="btn second small" type="button" data-use="waves">Use this shot</button><button class="link" type="button" data-take="waves" aria-label="Copy the prompt of Violet dusk">Copy</button></div></li>
+<li><div class="frame" data-type="video" data-move="hand" data-lens="macro" data-light="open" data-look="film" data-format="16:9" data-seconds="5"><img src="/shots/dust.jpg" alt="" width="1280" height="853" loading="lazy"></div><h3>Red beam</h3><p>A red beam sweeps a dark wall covered in fine dust, scratches flashing as it passes.<small>Handheld, Macro, 5 s</small></p><div class="actions"><button class="btn second small" type="button" data-use="dust">Use this shot</button><button class="link" type="button" data-take="dust" aria-label="Copy the prompt of Red beam">Copy</button></div></li></ul>
+  </div></section>
+
+  <section class="wrap rows" id="pricing">
+    <div><h2>Planned prices</h2><p class="lead">Generating the video inside 11Takes is not open yet, so nothing is on sale.</p></div>
+    <dl><div><dt>Starter, $19 a month</dt><dd>120 videos a month.</dd></div><div><dt>Pro, $49 a month</dt><dd>450 videos a month.</dd></div><div><dt>Agency, $149 a month</dt><dd>1,800 videos a month.</dd></div><div><dt>Shot builder</dt><dd>Building shots, copying prompts and saving a list needs no plan and no account.</dd></div></dl>
+  </section>
+
+  <section class="section tint" id="questions"><div class="wrap rows">
+    <h2>Before you build</h2>
+    <dl>
+      <div><dt>Does 11Takes make the video?</dt><dd>Not yet. It builds the shot and writes the prompt. You paste the prompt into the video tool you already use.</dd></div>
+      <div><dt>Which tools take the prompt?</dt><dd>Any tool that accepts a description in English. There is no special code in the text, so you can edit it freely.</dd></div>
+      <div><dt>Where are my shots kept?</dt><dd>In this browser. We do not copy them to a server. Download the list if you want to keep it or open it on another device.</dd></div>
+      <div><dt>Is there a phone app?</dt><dd>Not in the stores. The page works in the browser of your phone.</dd></div>
+    </dl>
+  </div></section>
+</main>
+<section class="closing"><div class="wrap"><h2>One scene, one move, one prompt</h2><a class="btn light" href="#studio">Build a shot</a></div></section>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="/"><svg class="mark" viewBox="0 48 138 160" width="22" height="26" aria-hidden="true"><path d="M0 48h38v160H0Z" fill="#fff"/><g transform="translate(54 0)"><g class="shape"><path d="M0 48L84 128L0 208Z" fill="#b9b3d0"/></g></g></svg><span>11Takes</span></a><p>Shot builder for AI video and images.</p></div>
+    <nav aria-label="Other products"><h2>Same family</h2><ul class="two"><li><a href="https://11doors.11hopem.com">11Doors</a></li><li><a href="https://11vows.11hopem.com">11Vows</a></li><li><a href="https://11posts.11hopem.com">11Posts</a></li><li><a href="https://11payoffs.11hopem.com">11Payoffs</a></li><li><a href="https://11prompts.11hopem.com">11Prompts</a></li><li><a href="https://11users.11hopem.com">11Users</a></li><li><a href="https://11replies.11hopem.com">11Replies</a></li></ul></nav>
+    <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/legal/data-protection">Personal data</a></li><li><a href="/legal/privacy-policy">Privacy and cookies</a></li><li><a href="/legal/terms-of-service">Terms of use</a></li><li><a href="https://wa.me/905074902605" rel="noopener">Contact (WhatsApp)</a></li></ul></nav>
+  </div>
+  <div class="wrap foot-end"><a class="signature" href="https://11hopem.com" rel="noopener">Created by <img data-signature src="/assets/11hopem-on-dark.svg" alt="11Hopem" width="116" height="24"></a><span>© 2026–2027 11Hopem</span></div>
+</footer>
+<script type="module" src="/app.js"></script>
+<script type="module" src="/brand.js"></script>
+<script type="module" src="/assets/signature.js"></script>
 </body>
 </html>
